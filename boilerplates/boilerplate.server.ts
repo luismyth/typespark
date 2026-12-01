@@ -17,8 +17,12 @@ const storedValues: string[] = [];
 
 app.post("/newmessage", async (req, res) => {
   console.log("POST endpoint called.");
-  const newMessage = req.body.message;
-  storedValues.push(newMessage);
+  const newMessage = req.body?.message;
+  if (typeof newMessage !== "string" || newMessage.trim() === "") {
+    res.status(400).json({ error: "Send JSON like { \"message\": \"hello\" }" });
+    return;
+  }
+  storedValues.push(newMessage.trim());
   res.json({ messages: storedValues });
 });
 

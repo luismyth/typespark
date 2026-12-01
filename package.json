@@ -1,11 +1,16 @@
 {
   "name": "typespark",
-  "version": "1.1.1",
+  "version": "1.2.1",
   "description": "Boilerplate scripts for bringing new full-stack TypeScript projects to life.",
   "main": "index.js",
   "bin": {
     "typespark": "index.js"
   },
+  "files": [
+    "index.js",
+    "typespark",
+    "boilerplates"
+  ],
   "scripts": {
     "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"

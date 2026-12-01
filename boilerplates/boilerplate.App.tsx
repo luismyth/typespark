@@ -1,11 +1,10 @@
-import { useState } from "react";
-// import "./App.css";
+import { useState, type FormEvent } from "react";
 
 export const PORT = 4101; // change this to an import before doing anything serious
 
 const serverPath = `http://localhost:${PORT}`;
 
-const getData = async () => {
+const getData = async (): Promise<string> => {
   const response = await fetch(`${serverPath}`, {
     method: "GET",
     headers: {
@@ -14,13 +13,10 @@ const getData = async () => {
   });
   const json = await response.json();
   console.log("The server response was:", json.message);
-  return json.message; // unusued here
+  return json.message;
 };
 
-const postDataAndDisplayResponse = async (
-  message: string,
-  setValuesFromServer: Function
-) => {
+const postData = async (message: string): Promise<string[]> => {
   const response = await fetch(`${serverPath}/newmessage`, {
     method: "POST",
     body: JSON.stringify({ message }),
@@ -29,43 +25,64 @@ const postDataAndDisplayResponse = async (
     },
   });
   const json = await response.json();
-  const updatedMessages = json.messages;
-  console.log("The server response was:", updatedMessages);
-  setValuesFromServer(updatedMessages);
-  return json.messages; // unused here
+  if (!response.ok) throw new Error(json.error);
+  console.log("The server response was:", json.messages);
+  return json.messages;
 };
 
 function App() {
+  const [getResponse, setGetResponse] = useState("");
   const [submittedValue, setSubmittedValue] = useState("");
-  const [valuesFromServer, setValuesFromServer] = useState(["starting data"]);
+  const [valuesFromServer, setValuesFromServer] = useState<string[]>([]);
+  const [error, setError] = useState("");
+
+  const callGet = async () => {
+    setError("");
+    try {
+      setGetResponse(await getData());
+    } catch {
+      setError(`Couldn't reach the server at ${serverPath}. Is it running?`);
+    }
+  };
+
+  const callPost = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!submittedValue.trim()) return;
+    setError("");
+    try {
+      setValuesFromServer(await postData(submittedValue));
+      setSubmittedValue("");
+    } catch {
+      setError(`Couldn't reach the server at ${serverPath}. Is it running?`);
+    }
+  };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <div>Open the browser console to see this working.</div>
-      <button className="bg-slate-500 hover:bg-slate-600 text-white p-2 rounded-md" onClick={() => getData()}>Call the GET Endpoint</button>
-      <br />
-      <br />
+    <main style={{ maxWidth: "24rem", margin: "4rem auto", padding: "0 1rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+      <h1>Frontend + server</h1>
 
-      <div>Enter text here:</div>
-      <input
-        type="text"
-        value={submittedValue}
-        onChange={(e) => {
-          setSubmittedValue(e.target.value);
-        }}
-      />
-      <br />
-      <button className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-md"
-        onClick={() =>
-          postDataAndDisplayResponse(submittedValue, setValuesFromServer)
-        }
-      >
-        Call the POST Endpoint
-      </button>
-      {valuesFromServer.map((value, index) => {
-        return <div key={index}>{value}</div>;
-      })}
-    </div>
+      <button onClick={callGet}>Call the GET endpoint</button>
+      {getResponse && <p>Server says: {getResponse}</p>}
+
+      <form onSubmit={callPost} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+        <label htmlFor="message">Enter text here:</label>
+        <input
+          id="message"
+          type="text"
+          value={submittedValue}
+          onChange={(e) => setSubmittedValue(e.target.value)}
+        />
+        <button type="submit">Call the POST endpoint</button>
+      </form>
+
+      {error && <p role="alert">{error}</p>}
+
+      <ul>
+        {valuesFromServer.map((value, index) => (
+          <li key={index}>{value}</li>
+        ))}
+      </ul>
+    </main>
   );
 }
 

@@ -77,4 +77,5 @@ dist
 # System files
 ###################
 .DS_Store
-Thumbs.db
+Thumbs.db# Prisma generated client
+generated/prisma
