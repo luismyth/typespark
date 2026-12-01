@@ -65,7 +65,7 @@ If a step fails, Typespark stops and points at the failing command. Scroll up fo
 - 0.4.0 (2026-01-14) - Support for Vite 7, Node 20. Amended vite command to explicitly answer Yes to all questions.
 - 0.5.0 (2026-05-04) - Support for Vite 7.1
 - 1.1.0 (2026-05-15) - Now includes DaisyUI with Tailwind, and deletes typical CSS kruft. Defaults to opening in Cursor, fallback is VS Code
-- Unreleased - Support for Vite 8. Database setup fixed for Prisma 7 and Postgres 17, and each project's database container is named after the app. Full-stack starter page now uses DaisyUI and shows server responses on the page. Typespark stops with a clear message if a step fails. Runs on macOS, Linux and Windows (Git Bash or WSL).
+- 1.2.1 (2026-12-01) - Support for Vite 8. Database setup fixed for Prisma 7 and Postgres 17, and each project's database container is named after the app. Full-stack starter page now uses DaisyUI and shows server responses on the page. Typespark stops with a clear message if a step fails. Runs on macOS, Linux and Windows (Git Bash or WSL).
 
 ## Roadmap
 
