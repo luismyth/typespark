@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yablochko8/typespark.git"
+    "url": "git+https://github.com/luismyth/typespark.git"
   },
   "keywords": [
     "typescript",
@@ -27,7 +27,7 @@
   "author": "Lui Smyth",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/yablochko8/typespark/issues"
+    "url": "https://github.com/luismyth/typespark/issues"
   },
-  "homepage": "https://github.com/yablochko8/typespark#readme"
+  "homepage": "https://github.com/luismyth/typespark#readme"
 }
